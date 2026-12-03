@@ -1,3 +1,6 @@
+<!-- markdownlint-disable-next-line MD033 -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/ccretro-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/ccretro-light.png" width="96"></picture>
+
 # ccretro
 
 A monthly-review style retrospective of your Claude Code usage, rendered as a local web page, plus a `/ccretro` skill that turns its suggestions into actual skills, CLAUDE.md lines and hooks.
