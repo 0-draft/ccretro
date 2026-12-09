@@ -336,6 +336,13 @@ test('tool errors are attributed to the tool that failed; redact hides MCP serve
   for (const f of [out, out.replace(/\.html$/, '.json')]) assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /acmecorp/, f);
   assert.match(fs.readFileSync(out, 'utf8'), /\["mcp tools",1,2\]/); // both MCP calls, not just the failing one
 
+  // The tools row folds MCP before the top-15 cut, so one-call MCP tools that
+  // would each miss the cut still count: 2 above + 16 here.
+  const many = Array.from({ length: 16 }, (_, i) => `mcp__acmecorp__t${i}`);
+  writeSession('-t', 's14b', path.join(home, 'errs'), [user(base, 'lots of mcp', 'u14b'), asst(base + 1000, 'm14b', many)]);
+  const { sessions: s3 } = await collect({ warn() {} });
+  assert.deepEqual(analyze(s3, { days: 7, groupMcp: true }).usage.tools.find(([k]) => k === 'mcp tools'), ['mcp tools', 18]);
+
   // A summary archived before PARSE_REV 2 has calls but no errTools: it must not dilute the rates.
   const old = s2.map((x) => ({ ...x, days: Object.fromEntries(Object.entries(x.days).map(([k, d]) => [k, { ...d, errTools: undefined }])) }));
   const mixed = analyze([...s2, ...old.map((x) => ({ ...x, sessionId: `${x.sessionId}-old`, file: `${x.file}.old` }))], { days: 7 });

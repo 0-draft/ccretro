@@ -233,7 +233,7 @@ export function analyze(sessions, { days, until, pricing = {}, groupMcp = false 
     projects: projList.slice(0, 20).map((p) => ({ ...p, hours: Math.round((p.activeMs / 3600e3) * 10) / 10 })),
     usage: {
       costByModel,
-      tools: top(agg.tools, 15), skills: top(agg.skills, 15), agents: top(agg.agents, 10),
+      tools: top(groupMcp ? groupTools(agg.tools) : agg.tools, 15), skills: top(agg.skills, 15), agents: top(agg.agents, 10),
       mcp: top(mcp, 10), models: top(agg.models, 6), exts: top(agg.exts, 10), cmds: top(agg.cmds, 12),
       permissionModes: top(perm, 6),
       prRepos: top(prRepos, 10),
@@ -259,6 +259,17 @@ export function analyze(sessions, { days, until, pricing = {}, groupMcp = false 
     repeated,
     prompts, sessions: sessionList,
   };
+}
+
+// Share mode folds MCP tools into one row before the top-15 cut, so the row
+// counts every MCP call, not only the tools that made the cut.
+function groupTools(tools) {
+  const o = {};
+  for (const [k, v] of Object.entries(tools)) {
+    const kk = k.startsWith('mcp__') ? 'mcp tools' : k;
+    o[kk] = (o[kk] || 0) + v;
+  }
+  return o;
 }
 
 // [tool, errors, calls] for the tools with the most errors. `groupMcp` (share
