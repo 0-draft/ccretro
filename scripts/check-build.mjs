@@ -40,13 +40,17 @@ for (const dir of fs.readdirSync('skills')) {
 ok('plugin manifests and skills');
 
 // npm 12 refuses git specs unless --allow-git is set, so every documented
-// `npx github:` invocation has to carry it.
+// `npx github:` invocation has to carry it. The README must have at least one,
+// so a repo rename can't make this check pass on nothing.
+let npxSeen = 0;
 for (const f of ['README.md', ...fs.readdirSync('skills').map((d) => path.join('skills', d, 'SKILL.md'))]) {
-  for (const m of fs.readFileSync(f, 'utf8').matchAll(/npx [^\n`]*github:0-draft\/ccretro/g)) {
+  for (const m of fs.readFileSync(f, 'utf8').matchAll(/npx [^\n`]*github:0-draft\/claude-code-retro/g)) {
+    npxSeen++;
     if (!m[0].includes('--allow-git=root')) fail(`${f}: "${m[0]}" needs --allow-git=root for npm 12`);
   }
 }
-ok('npx instructions work on npm 12');
+if (!npxSeen) fail('no "npx github:0-draft/claude-code-retro" found in README.md or skills');
+else ok(`npx instructions work on npm 12 (${npxSeen})`);
 
 // 4. CLI starts, and fails cleanly with no data
 const help = spawnSync(process.execPath, ['bin/ccretro.mjs', '--help'], { encoding: 'utf8' });
