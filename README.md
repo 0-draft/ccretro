@@ -1,5 +1,5 @@
 <!-- markdownlint-disable-next-line MD033 -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/ccretro-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/ccretro-light.png" width="96"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/claude-code-retro-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/claude-code-retro-light.png" width="96"></picture>
 
 # ccretro
 
